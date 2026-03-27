@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RAG Template V2 Retrieval Features",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "document_id",
+    "metadata_match_score",
+    "lexical_score",
+    "rule_boost",
+    "retrieval_version"
+  ],
+  "properties": {
+    "document_id": { "type": "string", "minLength": 1 },
+    "metadata_match_score": { "type": "number", "minimum": 0, "maximum": 1 },
+    "lexical_score": { "type": "number", "minimum": 0, "maximum": 1 },
+    "rule_boost": { "type": "number", "minimum": 0, "maximum": 1 },
+    "embedding_ref": {
+      "type": ["string", "null"],
+      "description": "Optional path or URI to a sidecar embedding file; vectors never live in semantic extraction JSON."
+    },
+    "retrieval_version": { "type": "string", "minLength": 1 }
+  }
+}

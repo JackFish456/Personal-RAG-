@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RAG Template V2 Deterministic Chunk Metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "document_id",
+    "source_text_sha256",
+    "sections",
+    "paragraphs",
+    "sentences"
+  ],
+  "properties": {
+    "document_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_text_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "sections": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/section" }
+    },
+    "paragraphs": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/paragraph" }
+    },
+    "sentences": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/sentence" }
+    }
+  },
+  "$defs": {
+    "section": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "chunk_id",
+        "parent_chunk_id",
+        "ancestry",
+        "start_char",
+        "end_char",
+        "token_count",
+        "heading_level",
+        "heading_text"
+      ],
+      "properties": {
+        "chunk_id": { "type": "string", "minLength": 1 },
+        "parent_chunk_id": { "type": ["string", "null"] },
+        "ancestry": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "start_char": { "type": "integer", "minimum": 0 },
+        "end_char": { "type": "integer", "minimum": 0 },
+        "token_count": { "type": "integer", "minimum": 0 },
+        "heading_level": { "type": ["integer", "null"], "minimum": 0, "maximum": 6 },
+        "heading_text": { "type": ["string", "null"] }
+      }
+    },
+    "paragraph": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "chunk_id",
+        "parent_chunk_id",
+        "ancestry",
+        "start_char",
+        "end_char",
+        "token_count"
+      ],
+      "properties": {
+        "chunk_id": { "type": "string", "minLength": 1 },
+        "parent_chunk_id": { "type": "string", "minLength": 1 },
+        "ancestry": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "start_char": { "type": "integer", "minimum": 0 },
+        "end_char": { "type": "integer", "minimum": 0 },
+        "token_count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "sentence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sentence_id",
+        "parent_chunk_id",
+        "ancestry",
+        "start_char",
+        "end_char",
+        "token_count"
+      ],
+      "properties": {
+        "sentence_id": { "type": "string", "minLength": 1 },
+        "parent_chunk_id": { "type": "string", "minLength": 1 },
+        "ancestry": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "start_char": { "type": "integer", "minimum": 0 },
+        "end_char": { "type": "integer", "minimum": 0 },
+        "token_count": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

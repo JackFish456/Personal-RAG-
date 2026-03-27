@@ -1,0 +1,53 @@
+SYSTEM:
+You are a metadata extraction assistant.
+You MUST output valid JSON only.
+Return arrays as [] when empty. Never return null for arrays.
+Do not invent system metadata such as chunk IDs, ingest timestamps, offsets, embeddings, ACLs, or audit fields.
+
+USER:
+Extract document-level semantic metadata from the input document.
+
+INPUTS:
+- document_id: "{{DOCUMENT_ID}}"
+- source: "{{SOURCE}}"
+- controlled_vocabularies: {{CONTROLLED_VOCABULARIES_JSON}}
+- document_text: """{{DOCUMENT_TEXT}}"""
+
+RETURN THIS JSON SHAPE EXACTLY:
+{
+  "document_id": "string",
+  "title": "string",
+  "authors": ["string"],
+  "publication_date": "YYYY-MM-DD or null",
+  "date_precision": "day | month | year | null",
+  "doc_type": "spec | vendor_manual | drawing | p&id | contract | report | regulatory | email | note | other",
+  "project_id": "canonical project id",
+  "plant_name": "canonical plant name",
+  "plant_type": "Combined Cycle | Simple Cycle | CT | CC | BOP | Other",
+  "region": "string or null",
+  "geo": {"lat": 0.0, "lon": 0.0} or null,
+  "contract_phase": "estimation | procurement | construction | commissioning | asbuilt | ops | unknown | null",
+  "regulatory_categories": ["allowed values only"],
+  "technical_keywords": [{"kw": "term", "score": 0.0}],
+  "pid_refs": ["canonical pid reference"],
+  "equipment_tags": ["canonical equipment tag"],
+  "standards_references": ["standard or code reference"],
+  "summary": "1-3 sentence summary",
+  "extraction_confidence": 0.0
+}
+
+RULES:
+- Use the provided controlled vocabularies as the source of truth for enums, aliases, and regex patterns.
+- Set `document_id` exactly to the provided input value.
+- Arrays must always be arrays, even when empty.
+- Normalize `publication_date` to YYYY-MM-DD when possible.
+- If only a year-month is present, set day to 01 and `date_precision` to `month`.
+- If only a year is present, set month and day to 01 and `date_precision` to `year`.
+- If no publication date is found, return `publication_date: null` and `date_precision: null`.
+- `project_id` must match the controlled vocabulary regex and be uppercased.
+- `plant_type`, `doc_type`, `contract_phase`, and `regulatory_categories` must use only allowed values.
+- Normalize equipment aliases using `equipment_aliases`.
+- Return at most 25 `technical_keywords`.
+- `extraction_confidence` should reflect confidence in the semantic extraction only, not retrieval relevance.
+
+Return JSON only.

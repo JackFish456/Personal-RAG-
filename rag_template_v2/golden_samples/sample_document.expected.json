@@ -1,0 +1,51 @@
+{
+  "document_id": "DOC-KIEW-105778-001",
+  "title": "Cumberland Combined Cycle Plant — Generator Specification",
+  "authors": [],
+  "publication_date": null,
+  "date_precision": null,
+  "doc_type": "spec",
+  "project_id": "KIEW-105778",
+  "plant_name": "Cumberland Combined Cycle Plant",
+  "plant_type": "Combined Cycle",
+  "region": "Tennessee",
+  "geo": null,
+  "contract_phase": "procurement",
+  "regulatory_categories": [
+    "ASME",
+    "NFPA",
+    "NPDES",
+    "EPA"
+  ],
+  "technical_keywords": [
+    {
+      "kw": "Generator",
+      "score": 0.98
+    },
+    {
+      "kw": "GE Frame 7F",
+      "score": 0.96
+    },
+    {
+      "kw": "100 MW",
+      "score": 0.89
+    },
+    {
+      "kw": "NPDES",
+      "score": 0.92
+    }
+  ],
+  "pid_refs": [
+    "PID-EX-0001"
+  ],
+  "equipment_tags": [
+    "Generator #3",
+    "GE Frame 7F"
+  ],
+  "standards_references": [
+    "ASME B31.1",
+    "NFPA 70"
+  ],
+  "summary": "Generator specification for the Cumberland Combined Cycle Plant tied to project KIEW-105778. It covers Generator #3 requirements, standards compliance, and NPDES-related discharge requirements during procurement.",
+  "extraction_confidence": 0.96
+}

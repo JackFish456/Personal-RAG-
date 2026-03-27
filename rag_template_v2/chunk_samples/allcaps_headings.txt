@@ -1,0 +1,9 @@
+SCOPE
+
+This section uses ALL CAPS as a heading surrogate. Single line only.
+
+DELIVERABLES
+
+List item one. List item two follows.
+
+Another paragraph without markdown.

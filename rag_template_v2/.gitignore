@@ -1,0 +1,13 @@
+# Local extraction runs
+outputs/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Test workspace (see tests/_helpers.py)
+.tmp_test/

@@ -1,0 +1,53 @@
+{
+  "project_code_regex": "(?i)\\b(?:KIEW|KIEWIT)[-_]?\\d{3,7}\\b",
+  "pid_regex": "(?i)\\bPID(?:[-_ ]?[A-Z]+)?[-_ ]?\\d{3,6}\\b",
+  "equipment_aliases": {
+    "GE 7F": "GE Frame 7F",
+    "7F": "GE Frame 7F",
+    "GE Frame7F": "GE Frame 7F",
+    "Genset": "Generator",
+    "CT": "Combustion Turbine",
+    "HRSG": "Heat Recovery Steam Generator"
+  },
+  "doc_types": [
+    "spec",
+    "vendor_manual",
+    "drawing",
+    "p&id",
+    "contract",
+    "report",
+    "regulatory",
+    "email",
+    "note",
+    "other"
+  ],
+  "contract_phases": [
+    "estimation",
+    "procurement",
+    "construction",
+    "commissioning",
+    "asbuilt",
+    "ops",
+    "unknown"
+  ],
+  "plant_types": [
+    "Combined Cycle",
+    "Simple Cycle",
+    "CT",
+    "CC",
+    "BOP",
+    "Other"
+  ],
+  "regulatory_categories": [
+    "EPA",
+    "NPDES",
+    "NAAQS",
+    "FERC",
+    "NERC",
+    "ASME",
+    "NFPA",
+    "OSHA",
+    "IEEE",
+    "StateEnv"
+  ]
+}

@@ -1,0 +1,15 @@
+Cumberland Combined Cycle Plant — Generator Specification
+
+Project: KIEW-105778
+Location: Tennessee
+
+This specification defines requirements for Generator #3, a GE Frame 7F unit.
+The generator shall support continuous operation at 100 MW under ISO conditions.
+
+All systems must comply with ASME B31.1 and NFPA 70 standards.
+
+Water discharge must comply with NPDES permitting requirements under EPA guidelines.
+
+Reference P&ID: PID-EX-0001
+
+This document applies to the procurement phase of the project.

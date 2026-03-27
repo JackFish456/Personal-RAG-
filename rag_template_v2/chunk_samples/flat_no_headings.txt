@@ -1,0 +1,5 @@
+No markdown and no all-caps headings in this file.
+
+Everything rolls into one implicit section. Paragraph one ends here.
+
+Paragraph two continues with more text. Dr. Smith visited at 3 p.m. today.

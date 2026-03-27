@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RAG Template V2 Embedding Sidecar",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["document_id", "model", "dimensions", "vector"],
+  "properties": {
+    "document_id": { "type": "string", "minLength": 1 },
+    "model": { "type": "string", "minLength": 1 },
+    "dimensions": { "type": "integer", "minimum": 1 },
+    "vector": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 1
+    }
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RAG Template V2 Document Metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "document_id",
+    "title",
+    "authors",
+    "publication_date",
+    "date_precision",
+    "doc_type",
+    "project_id",
+    "plant_name",
+    "plant_type",
+    "region",
+    "geo",
+    "contract_phase",
+    "regulatory_categories",
+    "technical_keywords",
+    "pid_refs",
+    "equipment_tags",
+    "standards_references",
+    "summary",
+    "extraction_confidence"
+  ],
+  "properties": {
+    "document_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "authors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "publication_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "date_precision": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "day",
+        "month",
+        "year",
+        null
+      ]
+    },
+    "doc_type": {
+      "type": "string",
+      "enum": [
+        "spec",
+        "vendor_manual",
+        "drawing",
+        "p&id",
+        "contract",
+        "report",
+        "regulatory",
+        "email",
+        "note",
+        "other"
+      ]
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^(?:KIEW|KIEWIT)[-_]?\\d{3,7}$"
+    },
+    "plant_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "plant_type": {
+      "type": "string",
+      "enum": [
+        "Combined Cycle",
+        "Simple Cycle",
+        "CT",
+        "CC",
+        "BOP",
+        "Other"
+      ]
+    },
+    "region": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "geo": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "lat",
+        "lon"
+      ],
+      "properties": {
+        "lat": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "lon": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        }
+      }
+    },
+    "contract_phase": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "estimation",
+        "procurement",
+        "construction",
+        "commissioning",
+        "asbuilt",
+        "ops",
+        "unknown",
+        null
+      ]
+    },
+    "regulatory_categories": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "EPA",
+          "NPDES",
+          "NAAQS",
+          "FERC",
+          "NERC",
+          "ASME",
+          "NFPA",
+          "OSHA",
+          "IEEE",
+          "StateEnv"
+        ]
+      }
+    },
+    "technical_keywords": {
+      "type": "array",
+      "maxItems": 25,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kw",
+          "score"
+        ],
+        "properties": {
+          "kw": {
+            "type": "string",
+            "minLength": 1
+          },
+          "score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "pid_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^PID(?:[-_ ][A-Z0-9]+)?[-_ ]?\\d{3,6}$"
+      }
+    },
+    "equipment_tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "standards_references": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "extraction_confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    }
+  }
+}
